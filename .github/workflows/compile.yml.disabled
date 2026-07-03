@@ -1,0 +1,32 @@
+name: Compile Resumes
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'database/**'
+      - 'roles/**'
+      - 'scripts/**'
+      - 'templates/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python and dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3 python3-pip python3-venv python3-weasyprint
+
+      - name: Build all resumes
+        run: ./bootstrap.sh
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: resumes
+          path: dist/**/*.{html,pdf}

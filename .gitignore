@@ -1,0 +1,23 @@
+# Build output
+dist/
+*.pdf
+test-output.html
+/tmp/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ruff_cache/
+
+# Environment
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Code analysis
+.codegraph/

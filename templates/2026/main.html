@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page_title }}</title>
+<style>
+    :root {
+        --sans-font: 'Calibri', 'Segoe UI', 'Open Sans', 'Helvetica Neue', sans-serif;
+        --serif-font: 'Cambria', 'Georgia', 'Times New Roman', serif;
+        --text-color: #000000;
+        --link-color: #0563c1;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: var(--sans-font);
+        color: var(--text-color);
+        line-height: 1.45;
+        margin: 0 auto;
+        max-width: 21cm;
+        padding: 0;
+        font-size: 9pt;
+        background-color: #ffffff;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 22px;
+    }
+
+    h1 {
+        font-size: 20pt;
+        margin: 0 0 4px 0;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
+
+    .contact-info {
+        font-size: 8pt;
+    }
+
+    .contact-info a {
+        color: var(--link-color);
+        text-decoration: underline;
+    }
+
+    .separator {
+        margin: 0 4px;
+    }
+
+    h2 {
+        font-size: 11pt;
+        text-transform: uppercase;
+        border-bottom: 1.5px solid #000;
+        padding-bottom: 2px;
+        margin-top: 24px;
+        margin-bottom: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+    }
+
+    .skills-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-bottom: 20px;
+    }
+
+    .skills-list {
+        list-style-type: square;
+        margin: 0;
+        padding-left: 16px;
+    }
+
+    .skills-list li {
+        margin-bottom: 2px;
+    }
+
+    .entry {
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+    }
+
+    .entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 4px;
+    }
+
+    .entry-title {
+        font-size: 11pt;
+        min-width: 0;
+    }
+
+    .entry-title .role {
+        font-size: 9pt;
+        font-weight: bold;
+        font-style: italic;
+    }
+
+    .entry-title .company {
+        font-family: var(--serif-font);
+        font-weight: bold;
+    }
+
+    .entry-title .normal-text {
+        font-style: normal;
+        font-weight: normal;
+    }
+
+    .entry-date {
+        font-family: var(--serif-font);
+        font-weight: bold;
+        font-size: 10pt;
+        white-space: nowrap;
+    }
+
+    .entry-context {
+        margin-bottom: 5px;
+    }
+
+    .entry-bullets {
+        list-style-type: disc;
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .entry-bullets li {
+        margin-bottom: 3px;
+        text-align: justify;
+    }
+
+    strong {
+        font-weight: 700;
+    }
+
+    @page {
+        size: A4;
+        margin: 1cm 1cm;
+    }
+
+    @media print {
+        html {
+            background: none;
+        }
+        body {
+            padding: 0;
+            max-width: none;
+            font-size: 9pt;
+        }
+        h2 {
+            page-break-after: avoid;
+        }
+        .entry {
+            page-break-inside: avoid;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        p, li {
+            orphans: 3;
+            widows: 3;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- @include("roles/{{ profile }}/01-header.md") -->
+    <!-- @include("roles/{{ profile }}/02-tools-technologies-skills.md") -->
+    <!-- @include("roles/{{ profile }}/03-recent-professional-experience.md") -->
+    <!-- @include("roles/{{ profile }}/04-older-experience-summary.md") -->
+    <!-- @include("roles/{{ profile }}/05-educational-history.md") -->
+
+</body>
+</html>
